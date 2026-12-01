@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">📈 F2.1 Books Above Library Average</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">
+                Powered by <code>book_details</code> VIEW
+            </p>
+        </div>
+        <div class="metric-box">
+            <div class="metric-value">${{ "%.2f"|format(overall_avg) }}</div>
+            <div class="metric-label">Library Avg Price</div>
+        </div>
+    </div>
+
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>Price</th>
+                <th>Avg Benchmark</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td><strong>{{ book.title }}</strong></td>
+                <td style="color: var(--accent-emerald); font-weight: 600;">${{ "%.2f"|format(book.price) }}</td>
+                <td style="color: var(--text-muted);">${{ "%.2f"|format(book.avg_library_price) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

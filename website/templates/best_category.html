@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card">
+    <h2 class="card-title" style="color: var(--accent-blue);">👑 Most Expensive Book Per Category</h2>
+    <p style="color: var(--text-muted); font-size: 0.85rem;">Computed using Correlated Subquery on <code>book_details</code> VIEW</p>
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in top_books %}
+            <tr>
+                <td><span class="badge badge-good">{{ book.category_name }}</span></td>
+                <td><strong>{{ book.title }}</strong></td>
+                <td>{{ book.author_name }}</td>
+                <td style="color: var(--accent-emerald); font-weight: 600;">${{ "%.2f"|format(book.price) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="glass-card">
+    <h2 class="card-title" style="color: var(--accent-purple);">📊 Books Costing More Than Their Category Average</h2>
+    <p style="color: var(--text-muted); font-size: 0.85rem;">Correlated Subquery comparing individual price vs category average</p>
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in above_cat_avg_books %}
+            <tr>
+                <td><span class="badge badge-author">{{ book.category_name }}</span></td>
+                <td><strong>{{ book.title }}</strong></td>
+                <td>{{ book.author_name }}</td>
+                <td style="color: var(--accent-emerald); font-weight: 600;">${{ "%.2f"|format(book.price) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

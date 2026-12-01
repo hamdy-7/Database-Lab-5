@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid-2">
+    <div class="glass-card">
+        <h2 class="card-title" style="color: #f43f5e;">📖 Books Never Borrowed</h2>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Filtered via <code>NOT EXISTS</code> subquery</p>
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Book Title</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>#{{ book.book_id }}</td>
+                    <td><strong>{{ book.title }}</strong></td>
+                    <td style="color: var(--accent-emerald);">${{ "%.2f"|format(book.price) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="glass-card">
+        <h2 class="card-title" style="color: var(--accent-amber);">👤 Members Who Never Borrowed</h2>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Filtered via <code>NOT EXISTS</code> subquery</p>
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for member in members %}
+                <tr>
+                    <td>#{{ member.member_id }}</td>
+                    <td><strong>{{ member.name }}</strong></td>
+                    <td style="color: var(--text-muted);">{{ member.email }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

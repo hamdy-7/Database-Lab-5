@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card">
+    <h2 class="card-title" style="color: var(--accent-amber);">⭐ Book Reviews Summary & Rating Labels</h2>
+    <p style="color: var(--text-muted); font-size: 0.85rem;">Calculated via <code>LEFT JOIN</code>, <code>COALESCE</code>, and <code>CASE</code> statements</p>
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>Total Reviews</th>
+                <th>Avg Rating</th>
+                <th>Rating Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for review in reviews %}
+            <tr>
+                <td><strong>{{ review.title }}</strong></td>
+                <td>{{ review.total_reviews }} reviews</td>
+                <td style="color: var(--accent-amber); font-weight: 600;">{{ review.avg_rating }} / 5.0</td>
+                <td>
+                    {% if review.rating_label == 'Excellent' %}
+                        <span class="badge badge-excellent">Excellent</span>
+                    {% elif review.rating_label == 'Good' %}
+                        <span class="badge badge-good">Good</span>
+                    {% elif review.rating_label == 'Fair' %}
+                        <span class="badge badge-fair">Fair</span>
+                    {% else %}
+                        <span class="badge badge-none">No review</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="glass-card">
+    <h2 class="card-title" style="color: var(--accent-blue);">🏆 Outstanding Books (Rating Above Global Average)</h2>
+    <p style="color: var(--text-muted); font-size: 0.85rem;">Filtered via <code>HAVING</code> clause against global reviews average</p>
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Book ID</th>
+                <th>Book Title</th>
+                <th>Avg Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in top_rated_books %}
+            <tr>
+                <td>#{{ book.book_id }}</td>
+                <td><strong>{{ book.title }}</strong></td>
+                <td style="color: var(--accent-amber); font-weight: 700;">★ {{ book.avg_rating }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

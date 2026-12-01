@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid-2">
+    <div class="glass-card">
+        <h2 class="card-title">🌍 Geographic Set Operations</h2>
+        <div style="margin-top: 1rem;">
+            <h4 style="color: var(--accent-blue); margin-bottom: 5px;">UNION (All Countries):</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">{{ all_countries|join(', ') }}</p>
+
+            <h4 style="color: var(--accent-emerald); margin-bottom: 5px; margin-top: 15px;">INTERSECT (Authors & Publishers):</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">{{ both_countries|join(', ') }}</p>
+
+            <h4 style="color: #f43f5e; margin-bottom: 5px; margin-top: 15px;">EXCEPT (Authors ONLY, No Publisher):</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">{{ author_only_countries|join(', ') }}</p>
+        </div>
+    </div>
+
+    <div class="glass-card">
+        <h2 class="card-title">👥 Unified People Directory (UNION ALL)</h2>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Combined Authors and Members list sorted by name</p>
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Role Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for person in people_list %}
+                <tr>
+                    <td><strong>{{ person.name }}</strong></td>
+                    <td>
+                        {% if person.type == 'Author' %}
+                            <span class="badge badge-author">Author</span>
+                        {% else %}
+                            <span class="badge badge-member">Member</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

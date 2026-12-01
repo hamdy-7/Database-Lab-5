@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title" style="color: var(--accent-emerald);">🔥 Highly Active Members</h2>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Members with total loans exceeding the system-wide average</p>
+        </div>
+        <div class="metric-box">
+            <div class="metric-value">{{ avg_loans }}</div>
+            <div class="metric-label">Avg Loans Per Member</div>
+        </div>
+    </div>
+
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Member ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Total Loans</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for member in top_members %}
+            <tr>
+                <td>#{{ member.member_id }}</td>
+                <td><strong>{{ member.name }}</strong></td>
+                <td style="color: var(--text-muted);">{{ member.email }}</td>
+                <td><span class="badge badge-excellent">{{ member.user_loans }} Loans</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="glass-card">
+    <h2 class="card-title" style="color: var(--accent-cyan);">✍️ Authors With At Least One Borrowed Book</h2>
+    <p style="color: var(--text-muted); font-size: 0.85rem;">Filtered using <code>EXISTS</code> clause across Books and Loans</p>
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Author ID</th>
+                <th>Author Name</th>
+                <th>Country</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for author in active_authors %}
+            <tr>
+                <td>#{{ author.author_id }}</td>
+                <td><strong>{{ author.name }}</strong></td>
+                <td><span class="badge badge-member">{{ author.country }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
